@@ -3,7 +3,7 @@ require 'minitest/benchmark'
 require 'minitest/pride'
 require 'disposable_mail'
 
-class TestDisposableMail < MiniTest::Test
+class TestDisposableMail < Minitest::Test
   def test_list
     assert_kind_of Set, DisposableMail.list
     refute_empty DisposableMail.list
