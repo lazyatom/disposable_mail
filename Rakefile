@@ -14,8 +14,15 @@ namespace :disposable_mail do
     system("cd data/disposable-email-domains; git pull")
 
     # Parse list
-    blacklist_path = 'data/disposable-email-domains/disposable_email_blocklist.conf'
-    new_list = File.readlines(blacklist_path).map(&:strip).sort.to_s.gsub(",", ",\n     ")
+    data_path = 'data/disposable-email-domains/'
+    blocklist_path = File.join(data_path, 'disposable_email_blocklist.conf')
+    allowlist_path = File.join(data_path, 'allowlist.conf')
+
+    blocklist = File.readlines(blocklist_path).map(&:strip)
+    allowlist = File.readlines(allowlist_path).map(&:strip)
+    final_list = blocklist - allowlist
+
+    new_list = final_list.sort.to_s.gsub(",", ",\n     ")
     new_list = new_list.sub("]", "\n    ]")
     new_list = new_list.sub("[", "[\n      ")
 
